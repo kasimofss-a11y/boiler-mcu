@@ -1,0 +1,26 @@
+name: Pack MCU repo to ZIP
+
+on:
+  push:
+    branches: [ main ]
+  workflow_dispatch:
+
+jobs:
+  pack:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Pack to ZIP
+        run: |
+          cd $GITHUB_WORKSPACE
+          rm -rf .git
+          zip -r /tmp/boiler-mcu.zip . -x "**/.git/**" -x "**/.github/**"
+          ls -la /tmp/boiler-mcu.zip
+
+      - name: Upload ZIP
+        uses: actions/upload-artifact@v4
+        with:
+          name: boiler-zip
+          path: /tmp/boiler-mcu.zip
